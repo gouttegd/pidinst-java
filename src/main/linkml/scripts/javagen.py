@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
-import os
 import click
+from pathlib import Path
 from linkml.generators.javagen import JavaGenerator
 
 
@@ -42,25 +42,44 @@ HEADER = """/*
  """
 
 
-@click.option("--sssom-schema",
-              type=click.Path(exists=True, dir_okay=False),
-              default="src/main/linkml/schemas/pidinst-schema-1_1.yaml")
-@click.option("--output-directory",
-              default="src/main/java/org/incenp/pidinst/model")
-@click.command()
-def cli(sssom_schema, output_directory):
-    gen = JavaGenerator(sssom_schema, true_enums=True, use_aliases=True,
-                        package="org.incenp.pidinst.model")
-    bundle = gen.render(template_variant="org.incenp.linkml")
+def cleanup_dir(directory: Path) -> None:
+    if directory.exists():
+        for file in directory.iterdir():
+            file.unlink()
+        directory.rmdir()
 
-    os.makedirs(output_directory, exist_ok=True)
-    for filename, code in bundle.files.items():
-        if filename in ["PIDInstVersionable.java", "PIDInstIsIdentifiableEntity.java"]:
-            continue
-        path = os.path.join(output_directory, filename)
-        with open(path, "w", encoding="UTF-8") as f:
-            f.write(HEADER)
-            f.write(code)
+
+@click.option("--output-directory",
+              type=click.Path(dir_okay=True, file_okay=False),
+              default=Path("src/main/java"))
+@click.option("--linkml-directory",
+              type=click.Path(dir_okay=True, file_okay=False, exists=True),
+              default=Path("src/main/linkml/schemas"))
+@click.command()
+def cli(output_directory: Path, linkml_directory: Path) -> None:
+
+    cleaned_up_dirs = {}
+
+    for schema in linkml_directory.glob("**/*.yaml"):
+        package_dir = schema.relative_to(linkml_directory).parent
+        output_dir = output_directory / package_dir
+        if output_dir not in cleaned_up_dirs:
+            cleanup_dir(output_dir)
+            cleaned_up_dirs[output_dir] = 1
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+        package_name = package_dir.as_posix().replace("/", ".")
+        gen = JavaGenerator(schema, true_enums=True, use_aliases=True,
+                            package=package_name)
+        bundle = gen.render(template_variant="org.incenp.linkml")
+
+        for filename, code in bundle.files.items():
+            if filename in ["PIDInstVersionable.java", "PIDInstIsIdentifiableEntity.java"]:
+                continue
+            file = output_dir / filename
+            with file.open(mode="w", encoding="UTF-8") as f:
+                f.write(HEADER)
+                f.write(code)
 
 
 if __name__ == "__main__":
