@@ -55,8 +55,11 @@ def cleanup_dir(directory: Path) -> None:
 @click.option("--linkml-directory",
               type=click.Path(dir_okay=True, file_okay=False, exists=True),
               default=Path("src/main/linkml/schemas"))
+@click.option("--template-directory",
+              type=click.Path(dir_okay=True, file_okay=True, exists=True),
+              default=Path("src/main/linkml/templates"))
 @click.command()
-def cli(output_directory: Path, linkml_directory: Path) -> None:
+def cli(output_directory: Path, linkml_directory: Path, template_directory: Path) -> None:
 
     cleaned_up_dirs = {}
 
@@ -70,7 +73,7 @@ def cli(output_directory: Path, linkml_directory: Path) -> None:
 
         package_name = package_dir.as_posix().replace("/", ".")
         gen = JavaGenerator(schema, true_enums=True, use_aliases=True,
-                            package=package_name)
+                            package=package_name, template_dir=template_directory)
         bundle = gen.render(template_variant="org.incenp.linkml")
 
         for filename, code in bundle.files.items():

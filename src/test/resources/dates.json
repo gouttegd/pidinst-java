@@ -1,0 +1,24 @@
+{
+  "identifier": "1234.1848",
+  "identifier_type": "Handle",
+  "schema_version": "1.1",
+  "dates":
+  [
+    {
+      "date": "2026-11-01",
+      "type": "Commissioned"
+    },
+    {
+      "date": "2026-11-02/2026-11-10",
+      "type": "DeCommissioned"
+    },
+    {
+      "date": "2026-11-01/",
+      "type": "Maintenance"
+    },
+    {
+      "date": "/2026-11-01",
+      "type": "Upgraded"
+    }
+  ]
+}
