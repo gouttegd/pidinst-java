@@ -43,32 +43,26 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.incenp.linkml.core.annotations.Converter;
-import org.incenp.linkml.core.annotations.ExtensionHolder;
-import org.incenp.linkml.core.annotations.Identifier;
-import org.incenp.linkml.core.annotations.Inlined;
-import org.incenp.linkml.core.annotations.LinkURI;
-import org.incenp.linkml.core.annotations.Required;
-import org.incenp.linkml.core.annotations.SlotName;
-import org.incenp.linkml.core.annotations.TypeDesignator;
-import org.incenp.linkml.core.CurieConverter;
+import org.incenp.linkml.core.annotations.*;
+import org.incenp.linkml.core.types.*;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstDate")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstDate")
 public class PIDInstDate {
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/date")
-    private LocalDate date;
+    @TypeURI("https://schema.pidinst.org/v1/linkml#PIDInstDateOrDateRange")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#date")
+    private org.incenp.pidinst.types.DateRange date;
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/type")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#type")
     private PIDInstDateType type;
 
-    public void setDate(LocalDate date) {
+    public void setDate(org.incenp.pidinst.types.DateRange date) {
         this.date = date;
     }
 
-    public LocalDate getDate() {
+    public org.incenp.pidinst.types.DateRange getDate() {
         return this.date;
     }
 
@@ -107,10 +101,10 @@ public class PIDInstDate {
         if ( !other.canEqual((Object) this)) return false;
         final Object this$date = this.getDate();
         final Object other$date = other.getDate();
-        if ( this$date == null ? other$date != null : !this$date.equals(other$date)) return false;
+        if ( this$date == null ? other$date != null : !this$date.equals(other$date) ) return false;
         final Object this$type = this.getType();
         final Object other$type = other.getType();
-        if ( this$type == null ? other$type != null : !this$type.equals(other$type)) return false;
+        if ( this$type == null ? other$type != null : !this$type.equals(other$type) ) return false;
         return true;
     }
 

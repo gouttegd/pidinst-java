@@ -40,12 +40,18 @@ import java.util.Collections;
 
 import org.incenp.linkml.core.annotations.LinkURI;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstDateType")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstDateType")
 public enum PIDInstDateType {
 
     COMMISSIONED("Commissioned"),
 
-    DECOMISSIONED("DeComissioned");
+    DECOMMISSIONED("DeCommissioned"),
+
+    MAINTENANCE("Maintenance"),
+
+    UPGRADED("Upgraded"),
+
+    DAMAGED("Damaged");
 
     private final static Map<String, PIDInstDateType> MAP;
 

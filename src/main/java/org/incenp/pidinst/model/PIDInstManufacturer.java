@@ -43,28 +43,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.incenp.linkml.core.annotations.Converter;
-import org.incenp.linkml.core.annotations.ExtensionHolder;
-import org.incenp.linkml.core.annotations.Identifier;
-import org.incenp.linkml.core.annotations.Inlined;
-import org.incenp.linkml.core.annotations.LinkURI;
-import org.incenp.linkml.core.annotations.Required;
-import org.incenp.linkml.core.annotations.SlotName;
-import org.incenp.linkml.core.annotations.TypeDesignator;
-import org.incenp.linkml.core.CurieConverter;
+import org.incenp.linkml.core.annotations.*;
+import org.incenp.linkml.core.types.*;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstManufacturer")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstManufacturer")
 public class PIDInstManufacturer {
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/name")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#name")
     private String name;
 
-    @LinkURI("https://example.invalid/pidinst/identifier")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#identifier")
     private String identifier;
 
     @SlotName("identifier_type")
-    @LinkURI("https://example.invalid/pidinst/identifier_type")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#identifier_type")
     private String identifierType;
 
     public void setName(String name) {
@@ -123,13 +116,13 @@ public class PIDInstManufacturer {
         if ( !other.canEqual((Object) this)) return false;
         final Object this$name = this.getName();
         final Object other$name = other.getName();
-        if ( this$name == null ? other$name != null : !this$name.equals(other$name)) return false;
+        if ( this$name == null ? other$name != null : !this$name.equals(other$name) ) return false;
         final Object this$identifier = this.getIdentifier();
         final Object other$identifier = other.getIdentifier();
-        if ( this$identifier == null ? other$identifier != null : !this$identifier.equals(other$identifier)) return false;
+        if ( this$identifier == null ? other$identifier != null : !this$identifier.equals(other$identifier) ) return false;
         final Object this$identifierType = this.getIdentifierType();
         final Object other$identifierType = other.getIdentifierType();
-        if ( this$identifierType == null ? other$identifierType != null : !this$identifierType.equals(other$identifierType)) return false;
+        if ( this$identifierType == null ? other$identifierType != null : !this$identifierType.equals(other$identifierType) ) return false;
         return true;
     }
 

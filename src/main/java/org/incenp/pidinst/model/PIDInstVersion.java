@@ -40,7 +40,7 @@ import java.util.Collections;
 
 import org.incenp.linkml.core.annotations.LinkURI;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstVersion")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstVersion")
 public enum PIDInstVersion {
 
     VERSION_1_0("1.0"),

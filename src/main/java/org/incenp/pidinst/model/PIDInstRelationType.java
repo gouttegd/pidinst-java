@@ -40,25 +40,31 @@ import java.util.Collections;
 
 import org.incenp.linkml.core.annotations.LinkURI;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstRelationType")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstRelationType")
 public enum PIDInstRelationType {
 
     IS_DESCRIBED_BY("IsDescribedBy"),
 
+    @LinkURI("http://purl.org/dc/terms/replaces")
     IS_NEW_VERSION_OF("IsNewVersionOf"),
 
+    @LinkURI("http://purl.org/dc/terms/isReplacedBy")
     IS_PREVIOUS_VERSION_OF("IsPreviousVersionOf"),
 
+    @LinkURI("http://purl.org/dc/terms/hasPart")
     HAS_COMPONENT("HasComponent"),
 
+    @LinkURI("http://purl.org/dc/terms/isPartOf")
     IS_COMPONENT_OF("IsComponentOf"),
 
+    @LinkURI("http://purl.org/dc/terms/references")
     REFERENCES("References"),
 
     HAS_METADATA("HasMetadata"),
 
     WAS_USED_IN("WasUsedIn"),
 
+    @LinkURI("http://www.w3.org/2004/02/skos/core#exactMatch")
     IS_IDENTICAL_TO("IsIdenticalTo"),
 
     IS_ATTACHED_TO("IsAttachedTo");

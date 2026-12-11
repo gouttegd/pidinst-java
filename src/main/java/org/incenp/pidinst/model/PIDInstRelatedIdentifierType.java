@@ -40,7 +40,7 @@ import java.util.Collections;
 
 import org.incenp.linkml.core.annotations.LinkURI;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstRelatedIdentifierType")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstRelatedIdentifierType")
 public enum PIDInstRelatedIdentifierType {
 
     ARK("ARK"),

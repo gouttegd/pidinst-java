@@ -40,7 +40,7 @@ import java.util.Collections;
 
 import org.incenp.linkml.core.annotations.LinkURI;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstAlternateIdentifierType")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstAlternateIdentifierType")
 public enum PIDInstAlternateIdentifierType {
 
     SERIAL_NUMBER("SerialNumber"),

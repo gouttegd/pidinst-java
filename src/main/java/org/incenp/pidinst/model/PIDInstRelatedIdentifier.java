@@ -43,32 +43,25 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.incenp.linkml.core.annotations.Converter;
-import org.incenp.linkml.core.annotations.ExtensionHolder;
-import org.incenp.linkml.core.annotations.Identifier;
-import org.incenp.linkml.core.annotations.Inlined;
-import org.incenp.linkml.core.annotations.LinkURI;
-import org.incenp.linkml.core.annotations.Required;
-import org.incenp.linkml.core.annotations.SlotName;
-import org.incenp.linkml.core.annotations.TypeDesignator;
-import org.incenp.linkml.core.CurieConverter;
+import org.incenp.linkml.core.annotations.*;
+import org.incenp.linkml.core.types.*;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstRelatedIdentifier")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstRelatedIdentifier")
 public class PIDInstRelatedIdentifier {
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/identifier")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#identifier")
     private String identifier;
 
-    @LinkURI("https://example.invalid/pidinst/name")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#name")
     private String name;
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/type")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#type")
     private PIDInstRelatedIdentifierType type;
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/relation")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#relation")
     private PIDInstRelationType relation;
 
     public void setIdentifier(String identifier) {
@@ -140,16 +133,16 @@ public class PIDInstRelatedIdentifier {
         if ( !other.canEqual((Object) this)) return false;
         final Object this$identifier = this.getIdentifier();
         final Object other$identifier = other.getIdentifier();
-        if ( this$identifier == null ? other$identifier != null : !this$identifier.equals(other$identifier)) return false;
+        if ( this$identifier == null ? other$identifier != null : !this$identifier.equals(other$identifier) ) return false;
         final Object this$name = this.getName();
         final Object other$name = other.getName();
-        if ( this$name == null ? other$name != null : !this$name.equals(other$name)) return false;
+        if ( this$name == null ? other$name != null : !this$name.equals(other$name) ) return false;
         final Object this$type = this.getType();
         final Object other$type = other.getType();
-        if ( this$type == null ? other$type != null : !this$type.equals(other$type)) return false;
+        if ( this$type == null ? other$type != null : !this$type.equals(other$type) ) return false;
         final Object this$relation = this.getRelation();
         final Object other$relation = other.getRelation();
-        if ( this$relation == null ? other$relation != null : !this$relation.equals(other$relation)) return false;
+        if ( this$relation == null ? other$relation != null : !this$relation.equals(other$relation) ) return false;
         return true;
     }
 

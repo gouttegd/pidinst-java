@@ -43,91 +43,84 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.incenp.linkml.core.annotations.Converter;
-import org.incenp.linkml.core.annotations.ExtensionHolder;
-import org.incenp.linkml.core.annotations.Identifier;
-import org.incenp.linkml.core.annotations.Inlined;
-import org.incenp.linkml.core.annotations.LinkURI;
-import org.incenp.linkml.core.annotations.Required;
-import org.incenp.linkml.core.annotations.SlotName;
-import org.incenp.linkml.core.annotations.TypeDesignator;
-import org.incenp.linkml.core.CurieConverter;
+import org.incenp.linkml.core.annotations.*;
+import org.incenp.linkml.core.types.*;
 
-@LinkURI("https://example.invalid/pidinst/PIDInstInstrument")
+@LinkURI("https://schema.pidinst.org/v1/linkml#PIDInstInstrument")
 public class PIDInstInstrument {
 
     @SlotName("schema_version")
     @Required
-    @LinkURI("https://example.invalid/pidinst/schema_version")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#schema_version")
     private PIDInstVersion schemaVersion;
 
     @SlotName("landing_page")
     @Required
-    @LinkURI("https://example.invalid/pidinst/landing_page")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#landing_page")
     private URI landingPage;
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/owners")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#owners")
     private List<PIDInstOwner> owners;
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/manufacturers")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#manufacturers")
     private List<PIDInstManufacturer> manufacturers;
 
     @Required(isRecommended = true)
-    @LinkURI("https://example.invalid/pidinst/model")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#model")
     private PIDInstModel model;
 
     @Required(isRecommended = true)
-    @LinkURI("https://example.invalid/pidinst/description")
+    @LinkURI("http://purl.org/dc/terms/description")
     private String description;
 
     @Required(isRecommended = true)
-    @LinkURI("https://example.invalid/pidinst/types")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#types")
     private List<PIDInstInstrumentType> types;
 
     @SlotName("measured_variables")
-    @LinkURI("https://example.invalid/pidinst/measured_variables")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#measured_variables")
     private List<String> measuredVariables;
 
     @Required(isRecommended = true)
-    @LinkURI("https://example.invalid/pidinst/dates")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#dates")
     private List<PIDInstDate> dates;
 
     @SlotName("related_identifiers")
     @Required(isRecommended = true)
-    @LinkURI("https://example.invalid/pidinst/related_identifiers")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#related_identifiers")
     private List<PIDInstRelatedIdentifier> relatedIdentifiers;
 
     @SlotName("alternate_identifiers")
     @Required(isRecommended = true)
-    @LinkURI("https://example.invalid/pidinst/alternate_identifiers")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#alternate_identifiers")
     private List<PIDInstAlternateIdentifier> alternateIdentifiers;
 
     @SlotName("measured_quantities")
     @Required(isRecommended = true)
-    @LinkURI("https://example.invalid/pidinst/measured_quantities")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#measured_quantities")
     private List<PIDInstMeasuredQuantity> measuredQuantities;
 
     @SlotName("measurement_techniques")
     @Required(isRecommended = true)
-    @LinkURI("https://example.invalid/pidinst/measurement_techniques")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#measurement_techniques")
     private List<PIDInstMeasurementTechnique> measurementTechniques;
 
-    @LinkURI("https://example.invalid/pidinst/subjects")
+    @LinkURI("http://purl.org/dc/terms/subject")
     private List<PIDInstSubject> subjects;
 
     @Required
-    @LinkURI("https://example.invalid/pidinst/name")
+    @LinkURI("http://purl.org/dc/terms/title")
     private String name;
 
     @Identifier
     @Required
-    @LinkURI("https://example.invalid/pidinst/identifier")
+    @LinkURI("http://purl.org/dc/terms/identifier")
     private String identifier;
 
     @SlotName("identifier_type")
-    @LinkURI("https://example.invalid/pidinst/identifier_type")
+    @LinkURI("https://schema.pidinst.org/v1/linkml#identifier_type")
     private String identifierType;
 
     @ExtensionHolder
@@ -367,55 +360,56 @@ public class PIDInstInstrument {
         if ( !other.canEqual((Object) this)) return false;
         final Object this$schemaVersion = this.getSchemaVersion();
         final Object other$schemaVersion = other.getSchemaVersion();
-        if ( this$schemaVersion == null ? other$schemaVersion != null : !this$schemaVersion.equals(other$schemaVersion)) return false;
+        if ( this$schemaVersion == null ? other$schemaVersion != null : !this$schemaVersion.equals(other$schemaVersion) ) return false;
         final Object this$landingPage = this.getLandingPage();
         final Object other$landingPage = other.getLandingPage();
-        if ( this$landingPage == null ? other$landingPage != null : !this$landingPage.equals(other$landingPage)) return false;
+        if ( this$landingPage == null ? other$landingPage != null : !this$landingPage.equals(other$landingPage) ) return false;
         final Object this$owners = this.getOwners();
         final Object other$owners = other.getOwners();
-        if ( this$owners == null ? other$owners != null : !this$owners.equals(other$owners)) return false;
+        if ( this$owners == null ? other$owners != null : !this$owners.equals(other$owners) ) return false;
         final Object this$manufacturers = this.getManufacturers();
         final Object other$manufacturers = other.getManufacturers();
-        if ( this$manufacturers == null ? other$manufacturers != null : !this$manufacturers.equals(other$manufacturers)) return false;
+        if ( this$manufacturers == null ? other$manufacturers != null : !this$manufacturers.equals(other$manufacturers) ) return false;
         final Object this$model = this.getModel();
         final Object other$model = other.getModel();
-        if ( this$model == null ? other$model != null : !this$model.equals(other$model)) return false;
+        if ( this$model == null ? other$model != null : !this$model.equals(other$model) ) return false;
         final Object this$description = this.getDescription();
         final Object other$description = other.getDescription();
-        if ( this$description == null ? other$description != null : !this$description.equals(other$description)) return false;
+        if ( this$description == null ? other$description != null : !this$description.equals(other$description) ) return false;
         final Object this$types = this.getTypes();
         final Object other$types = other.getTypes();
-        if ( this$types == null ? other$types != null : !this$types.equals(other$types)) return false;
+        if ( this$types == null ? other$types != null : !this$types.equals(other$types) ) return false;
         final Object this$measuredVariables = this.getMeasuredVariables();
         final Object other$measuredVariables = other.getMeasuredVariables();
-        if ( this$measuredVariables == null ? other$measuredVariables != null : !this$measuredVariables.equals(other$measuredVariables)) return false;
+        if ( this$measuredVariables == null ? other$measuredVariables != null : !this$measuredVariables.equals(other$measuredVariables) ) return false;
         final Object this$dates = this.getDates();
         final Object other$dates = other.getDates();
-        if ( this$dates == null ? other$dates != null : !this$dates.equals(other$dates)) return false;
+        if ( this$dates == null ? other$dates != null : !this$dates.equals(other$dates) ) return false;
         final Object this$relatedIdentifiers = this.getRelatedIdentifiers();
         final Object other$relatedIdentifiers = other.getRelatedIdentifiers();
-        if ( this$relatedIdentifiers == null ? other$relatedIdentifiers != null : !this$relatedIdentifiers.equals(other$relatedIdentifiers)) return false;
+        if ( this$relatedIdentifiers == null ? other$relatedIdentifiers != null : !this$relatedIdentifiers.equals(other$relatedIdentifiers) ) return false;
         final Object this$alternateIdentifiers = this.getAlternateIdentifiers();
         final Object other$alternateIdentifiers = other.getAlternateIdentifiers();
-        if ( this$alternateIdentifiers == null ? other$alternateIdentifiers != null : !this$alternateIdentifiers.equals(other$alternateIdentifiers)) return false;
+        if ( this$alternateIdentifiers == null ? other$alternateIdentifiers != null : !this$alternateIdentifiers.equals(other$alternateIdentifiers) ) return false;
         final Object this$measuredQuantities = this.getMeasuredQuantities();
         final Object other$measuredQuantities = other.getMeasuredQuantities();
-        if ( this$measuredQuantities == null ? other$measuredQuantities != null : !this$measuredQuantities.equals(other$measuredQuantities)) return false;
+        if ( this$measuredQuantities == null ? other$measuredQuantities != null : !this$measuredQuantities.equals(other$measuredQuantities) ) return false;
         final Object this$measurementTechniques = this.getMeasurementTechniques();
         final Object other$measurementTechniques = other.getMeasurementTechniques();
-        if ( this$measurementTechniques == null ? other$measurementTechniques != null : !this$measurementTechniques.equals(other$measurementTechniques)) return false;
+        if ( this$measurementTechniques == null ? other$measurementTechniques != null : !this$measurementTechniques.equals(other$measurementTechniques) ) return false;
         final Object this$subjects = this.getSubjects();
         final Object other$subjects = other.getSubjects();
-        if ( this$subjects == null ? other$subjects != null : !this$subjects.equals(other$subjects)) return false;
+        if ( this$subjects == null ? other$subjects != null : !this$subjects.equals(other$subjects) ) return false;
         final Object this$name = this.getName();
         final Object other$name = other.getName();
-        if ( this$name == null ? other$name != null : !this$name.equals(other$name)) return false;
+        if ( this$name == null ? other$name != null : !this$name.equals(other$name) ) return false;
         final Object this$identifier = this.getIdentifier();
         final Object other$identifier = other.getIdentifier();
-        if ( this$identifier == null ? other$identifier != null : !this$identifier.equals(other$identifier)) return false;
+        if ( this$identifier == null ? other$identifier != null : !this$identifier.equals(other$identifier) ) return false;
         final Object this$identifierType = this.getIdentifierType();
         final Object other$identifierType = other.getIdentifierType();
-        if ( this$identifierType == null ? other$identifierType != null : !this$identifierType.equals(other$identifierType)) return false;
+        if ( this$identifierType == null ? other$identifierType != null : !this$identifierType.equals(other$identifierType) ) return false;
+        if ( this.extraSlots == null ? other.extraSlots != null : !this.extraSlots.equals(other.extraSlots) ) return false;
         return true;
     }
 
@@ -461,6 +455,7 @@ public class PIDInstInstrument {
         result = result * PRIME + ($identifier == null ? 43 : $identifier.hashCode());
         final Object $identifierType = this.getIdentifierType();
         result = result * PRIME + ($identifierType == null ? 43 : $identifierType.hashCode());
+        result = result * PRIME + (this.extraSlots == null ? 43 : this.extraSlots.hashCode());
         return result;
     }
 }
